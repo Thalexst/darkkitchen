@@ -1,35 +1,47 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+
+// --- IMPORTAR LA TIENDA (ESTO FALTABA) ---
+import Tienda from './pages/cliente/Tienda';
+
+// --- MÓDULO ADMIN ---
+import Productos from './pages/admin/Productos';
+import Categorias from './pages/admin/Categorias';
+import Proveedores from './pages/admin/Proveedores';
+import Insumos from './pages/admin/Insumos';
+
+// --- MÓDULO OPERACIONES ---
+import Pedidos from './pages/operaciones/Pedidos';
+import Clientes from './pages/operaciones/Clientes';
+import Repartidores from './pages/operaciones/Repartidores';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <BrowserRouter>
+      <Routes>
+        {/* Rutas Públicas */}
+        <Route path="/" element={<Login />} />
+
+        {/* --- AQUÍ ESTÁ LA RUTA QUE FALTABA --- */}
+        <Route path="/tienda" element={<Tienda />} />
+
+        {/* Ruta Privada */}
+        <Route path="/dashboard" element={<Dashboard />} />
+
+        {/* Rutas ADMIN */}
+        <Route path="/admin/productos" element={<Productos />} />
+        <Route path="/admin/categorias" element={<Categorias />} />
+        <Route path="/admin/proveedores" element={<Proveedores />} />
+        <Route path="/admin/insumos" element={<Insumos />} />
+
+        {/* Rutas OPERACIONES */}
+        <Route path="/operaciones/pedidos" element={<Pedidos />} />
+        <Route path="/operaciones/clientes" element={<Clientes />} />
+        <Route path="/operaciones/repartidores" element={<Repartidores />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

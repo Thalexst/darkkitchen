@@ -1,0 +1,89 @@
+{
+  "usuarios": [
+    {
+      "id": "1",
+      "email": "admin@dark.com",
+      "pass": "123",
+      "nombre": "Admin",
+      "rol": "admin"
+    }
+  ],
+  "categorias": [
+    {
+      "id": "1",
+      "nombre": "Hamburguesas"
+    },
+    {
+      "id": "2",
+      "nombre": "Pizzas"
+    }
+  ],
+  "productos": [
+    {
+      "id": "1",
+      "nombre": "Royal Burger",
+      "precio": 25,
+      "categoriaId": 1,
+      "stock": 50
+    }
+  ],
+  "proveedores": [
+    {
+      "id": "1",
+      "empresa": "Salsas y Sabores SAC",
+      "ruc": "2010002000"
+    }
+  ],
+  "insumos": [
+    {
+      "id": "1",
+      "nombre": "Carne Molida",
+      "medida": "kg",
+      "proveedorId": 1
+    }
+  ],
+  "clientes": [
+    {
+      "id": "1",
+      "nombre": "Juan Cliente",
+      "direccion": "Calle 123",
+      "telefono": "999111222"
+    },
+    {
+      "id": "b60d",
+      "nombre": "Mayte",
+      "direccion": "Chaclacayo",
+      "telefono": "947271965"
+    },
+    {
+      "id": "cec2",
+      "nombre": "Christian",
+      "direccion": "Chaclacayo",
+      "telefono": "902506462"
+    }
+  ],
+  "repartidores": [
+    {
+      "id": "1",
+      "nombre": "Moto 1 - Beto",
+      "estado": "Disponible"
+    }
+  ],
+  "pedidos": [
+    {
+      "id": "100",
+      "clienteId": 1,
+      "fecha": "2023-12-10",
+      "total": 55,
+      "estado": "Entregado"
+    }
+  ],
+  "detallesPedido": [
+    {
+      "id": "1",
+      "pedidoId": 100,
+      "productoId": 1,
+      "cantidad": 2
+    }
+  ]
+}
